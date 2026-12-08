@@ -1928,6 +1928,252 @@ select option:checked {
   color: #ffffff !important;
 }
 </style>
+
+<style>
+/* ======================== PERFORMANCE MODULE SUB-TABS & PB ANALYSIS STYLING ======================== */
+.perf-module-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 10px 12px;
+  background: rgba(15, 10, 33, 0.85);
+  border: 1.5px solid rgba(139, 92, 246, 0.32);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+.perf-module-btn {
+  background: #18142b;
+  border: 2px solid rgba(139, 92, 246, 0.35);
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-family: var(--font-head);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #cbd5e1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  transition: all 0.22s ease;
+}
+.perf-module-btn:hover:not(.active) {
+  background: #241e40;
+  border-color: #a78bfa;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.perf-module-btn.active {
+  background: linear-gradient(135deg, #7c3aed 0%, #4338ca 100%);
+  border-color: #c4b5fd;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.45);
+}
+.perf-module-btn.pb-tab.active {
+  background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+  border-color: #7dd3fc;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.45);
+}
+.badge-pi-pill, .badge-pb-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.badge-pi-pill {
+  background: rgba(245, 158, 11, 0.22);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+}
+.badge-pb-pill {
+  background: rgba(56, 189, 248, 0.22);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #bae6fd;
+}
+
+/* PB Comparison Subtab Containers */
+.pb-header-card {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0c4a6e 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.38);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+}
+.pb-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.pb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.pb-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.pb-kpi-card {
+  background: linear-gradient(145deg, rgba(24, 20, 43, 0.96), rgba(15, 23, 42, 0.94));
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.pb-kpi-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #94a3b8;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pb-kpi-val {
+  font-family: var(--font-head);
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.15;
+}
+.pb-kpi-sub {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+/* <40% Watchlist 3-Column Section */
+.pb-low-section {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1.5px solid rgba(239, 68, 68, 0.35);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.pb-low-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 14px;
+}
+@media (max-width: 1100px) {
+  .pb-low-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 992px) {
+  .pb-charts-wrap { grid-template-columns: 1fr !important; }
+}
+.pb-low-card {
+  background: #141124;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.pb-low-card-hdr {
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pb-low-card-hdr h4 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.pb-count-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pb-low-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.pb-low-table th {
+  background: rgba(37, 29, 56, 0.9);
+  color: #c4b5fd;
+  padding: 8px 9px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pb-low-table td {
+  padding: 8px 9px;
+  color: #e2e8f0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  vertical-align: middle;
+}
+.pb-low-table tr:hover td {
+  background: rgba(239, 68, 68, 0.08);
+}
+.pb-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.pb-filter-pill {
+  background: #1e1b2e;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  color: #cbd5e1;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.pb-filter-pill:hover:not(.active) {
+  background: #2b2444;
+  color: #ffffff;
+}
+.pb-filter-pill.active {
+  background: linear-gradient(135deg, #0284c7, #4f46e5);
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+.pb-filter-pill.danger.active {
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  border-color: #fca5a5;
+}
+.pb-status-pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pb-pill-danger { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; }
+.pb-pill-warn { background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.45); color: #fde68a; }
+.pb-pill-ok { background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+.pb-pill-ab { background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.45); color: #e2e8f0; }
+</style>
 </head>
 <body>
 
@@ -2040,6 +2286,10 @@ select option:checked {
             <button class="perf-module-btn active" id="btnModuleRegular" onclick="switchPerformanceModule('regular')">
               <i class="fas fa-chart-line"></i> Regular Tests & Marks Analytics (7C, 11B, 12B)
             </button>
+            <button class="perf-module-btn pb-tab" id="btnModulePBAnalysis" onclick="switchPerformanceModule('pbAnalysis')">
+              <i class="fas fa-balance-scale" style="color: #38bdf8;"></i> PB-1 &amp; PB-2 Performance Analysis (&lt;40% List)
+              <span class="badge-pb-pill">Class 12</span>
+            </button>
             <button class="perf-module-btn" id="btnModulePI" onclick="switchPerformanceModule('pi')">
               <i class="fas fa-calculator" style="color: #fbbf24;"></i> Class 12 B Board Exam PI Calculator (Maths 041)
               <span class="badge-pi-pill">CBSE Board PI</span>
@@ -2065,6 +2315,7 @@ select option:checked {
               <button class="exam-type-btn" id="examTypeBtnPT" onclick="switchExamType('pt')"><i class="fas fa-calendar-check"></i> Periodic Tests (PT1 & PT2)</button>
               <button class="exam-type-btn" id="examTypeBtnHY" onclick="switchExamType('hy')"><i class="fas fa-file-invoice"></i> Half Yearly (HY)</button>
               <button class="exam-type-btn" id="examTypeBtnPB" onclick="switchExamType('pb')"><i class="fas fa-graduation-cap"></i> Pre-Boards (PB of Class 12)</button>
+              <button class="exam-type-btn" id="examTypeBtnPBAnalysis" onclick="switchPerformanceModule('pbAnalysis')" style="border-color: #06b6d4; background: rgba(6, 182, 212, 0.14); color: #a5f3fc;"><i class="fas fa-balance-scale" style="color: #38bdf8;"></i> PB-1 vs PB-2 Analysis (&lt;40% List)</button>
               <button class="exam-type-btn" id="examTypeBtnSEE" onclick="switchExamType('see')"><i class="fas fa-award"></i> Session Ending Exam (SEE)</button>
               <button class="exam-type-btn" id="examTypeBtnPI" onclick="switchPerformanceModule('pi')" style="border-color: #f59e0b; background: rgba(245, 158, 11, 0.15); color: #fde68a;">
                 <i class="fas fa-calculator" style="color: #fbbf24;"></i> Board Exam PI (Class 12 B - Maths 041)
@@ -2186,6 +2437,209 @@ select option:checked {
 
           </div><!-- End #regularEvaluationView -->
 
+
+          <!-- ══════════════════════════════════════════════════════════════════════════
+               SUB-TAB: CLASS 12 PRE-BOARD 1 & PRE-BOARD 2 COMPARATIVE ANALYSIS (<40% LIST)
+               ══════════════════════════════════════════════════════════════════════════ -->
+          <div id="pbAnalysisView" style="display: none;">
+
+            <!-- Header Banner -->
+            <div class="pb-header-card">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
+                <div>
+                  <div class="pb-chips-row">
+                    <span class="pb-chip" style="background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.45); color: #bae6fd;">
+                      <i class="fas fa-users"></i> Class 12 B (24 Students)
+                    </span>
+                    <span class="pb-chip" style="background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(139, 92, 246, 0.45); color: #ddd6fe;" id="pbHeaderDatesChip">
+                      <i class="fas fa-calendar-alt"></i> PB-1 &amp; PB-2 (Max Marks: 80 Each)
+                    </span>
+                    <span class="pb-chip" style="background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca;">
+                      <i class="fas fa-exclamation-triangle"></i> Remediation Cutoff: &lt; 40% (&lt; 32 / 80)
+                    </span>
+                  </div>
+                  <h2 style="font-family: var(--font-head); font-size: 1.65rem; color: #ffffff; margin: 0; font-weight: 800;">
+                    <i class="fas fa-balance-scale" style="color: #38bdf8; margin-right: 8px;"></i>
+                    Pre-Board 1 (PB-1) vs Pre-Board 2 (PB-2) Performance Analysis
+                  </h2>
+                  <p style="color: #cbd5e1; font-size: 0.92rem; margin-top: 8px; max-width: 900px; line-height: 1.5;">
+                    Comprehensive comparison of Class 12 Mathematics scores across <strong>PB-1</strong> and <strong>PB-2</strong> with automated generation of student lists scoring <strong>below 40% (&lt; 32/80)</strong> in <strong>Combined Average</strong>, <strong>PB-1</strong>, and <strong>PB-2</strong>.
+                  </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                  <button class="btn-action" onclick="printPBComparisonReport(false)" style="background: linear-gradient(135deg, #0284c7, #4f46e5); border: none; color: #fff; font-weight: 800; padding: 9px 16px; border-radius: 6px; cursor: pointer; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);">
+                    <i class="fas fa-print"></i> Print Full PB-1 &amp; PB-2 Report
+                  </button>
+                  <button class="btn-action" onclick="printPBComparisonReport(true)" style="background: linear-gradient(135deg, #dc2626, #991b1b); border: none; color: #fff; font-weight: 800; padding: 9px 16px; border-radius: 6px; cursor: pointer; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);">
+                    <i class="fas fa-file-pdf"></i> Print &lt;40% Lists Only
+                  </button>
+                  <button class="btn-action excel" onclick="exportPBComparisonCSV()" style="font-weight: 800; padding: 9px 16px; border-radius: 6px; cursor: pointer;">
+                    <i class="fas fa-file-excel"></i> Export CSV
+                  </button>
+                  <button class="btn-action" onclick="switchPerformanceModule('regular')" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22); color: #e2e8f0; font-weight: 700; padding: 9px 14px; border-radius: 6px; cursor: pointer;">
+                    <i class="fas fa-arrow-left"></i> Regular Tests
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- KPI Comparison Grid -->
+            <div class="pb-kpi-grid" id="pbCompKpiGrid"></div>
+
+            <!-- Dedicated <40% Generator Section -->
+            <div class="pb-low-section">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div>
+                  <h3 style="font-family: var(--font-head); font-size: 1.2rem; color: #fecaca; margin: 0; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-user-shield" style="color: #f87171;"></i>
+                    Generated Lists of Students Scoring Less Than 40% (&lt; 32 / 80)
+                  </h3>
+                  <p style="color: #94a3b8; font-size: 0.84rem; margin: 4px 0 0 0;">
+                    Auto-generated from live Class 12 marks in Combined Average, Pre-Board 1, and Pre-Board 2 (sorted from lowest % upwards).
+                  </p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button class="btn-action" onclick="copyPBLowList('all')" style="background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; font-weight: 800; padding: 7px 14px; border-radius: 6px; cursor: pointer;">
+                    <i class="fas fa-copy"></i> Copy All 3 &lt;40% Lists
+                  </button>
+                </div>
+              </div>
+
+              <!-- 3-Column <40% Watchlist Cards -->
+              <div class="pb-low-grid">
+                <!-- Card 1: <40% in Combined Average -->
+                <div class="pb-low-card" style="border-color: rgba(239, 68, 68, 0.45);">
+                  <div class="pb-low-card-hdr" style="background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(153, 27, 27, 0.18));">
+                    <h4><i class="fas fa-chart-line" style="color: #fca5a5;"></i> 1. Less Than 40% in Avg (PB-1 &amp; PB-2)</h4>
+                    <span class="pb-count-badge" id="pbLowAvgCount" style="background: #dc2626; color: #fff;">0 Students</span>
+                  </div>
+                  <div style="overflow-x: auto; flex: 1;">
+                    <table class="pb-low-table">
+                      <thead>
+                        <tr>
+                          <th style="width:32px;">#</th>
+                          <th>Student</th>
+                          <th style="text-align:center;">PB-1</th>
+                          <th style="text-align:center;">PB-2</th>
+                          <th style="text-align:center;">Avg %</th>
+                          <th style="text-align:center;">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="pbLowAvgBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Card 2: <40% in PB-1 -->
+                <div class="pb-low-card" style="border-color: rgba(245, 158, 11, 0.45);">
+                  <div class="pb-low-card-hdr" style="background: linear-gradient(135deg, rgba(217, 119, 6, 0.28), rgba(146, 64, 14, 0.18));">
+                    <h4><i class="fas fa-file-alt" style="color: #fde68a;"></i> 2. Less Than 40% in PB-1</h4>
+                    <span class="pb-count-badge" id="pbLowPB1Count" style="background: #d97706; color: #fff;">0 Students</span>
+                  </div>
+                  <div style="overflow-x: auto; flex: 1;">
+                    <table class="pb-low-table">
+                      <thead>
+                        <tr>
+                          <th style="width:32px;">#</th>
+                          <th>Student</th>
+                          <th style="text-align:center;">PB-1</th>
+                          <th style="text-align:center;">PB-1 %</th>
+                          <th style="text-align:center;">PB-2 Outcome</th>
+                          <th style="text-align:center;">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="pbLowPB1Body"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Card 3: <40% in PB-2 -->
+                <div class="pb-low-card" style="border-color: rgba(236, 72, 153, 0.45);">
+                  <div class="pb-low-card-hdr" style="background: linear-gradient(135deg, rgba(219, 39, 119, 0.28), rgba(157, 23, 77, 0.18));">
+                    <h4><i class="fas fa-file-signature" style="color: #fbcfe8;"></i> 3. Less Than 40% in PB-2</h4>
+                    <span class="pb-count-badge" id="pbLowPB2Count" style="background: #db2777; color: #fff;">0 Students</span>
+                  </div>
+                  <div style="overflow-x: auto; flex: 1;">
+                    <table class="pb-low-table">
+                      <thead>
+                        <tr>
+                          <th style="width:32px;">#</th>
+                          <th>Student</th>
+                          <th style="text-align:center;">PB-2</th>
+                          <th style="text-align:center;">PB-2 %</th>
+                          <th style="text-align:center;">From PB-1</th>
+                          <th style="text-align:center;">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="pbLowPB2Body"></tbody>
+                    </table>
+                  </div>
+                  <div id="pb2AbsentNotice" style="padding: 8px 12px; background: rgba(148, 163, 184, 0.08); border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.78rem; color: #cbd5e1;"></div>
+                </div>
+              </div>
+
+              <!-- Formatted Text Summary Strip for Quick Reference / Copy -->
+              <div style="margin-top: 16px; background: rgba(10, 8, 22, 0.75); border: 1px solid rgba(139, 92, 246, 0.25); border-radius: 10px; padding: 12px 14px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
+                  <span style="font-size: 0.82rem; font-weight: 800; color: #c4b5fd;"><i class="fas fa-list-ul"></i> Ready-to-Share Text Summary (&lt;40% Lists):</span>
+                  <span id="pbCopyStatusMsg" style="font-size: 0.78rem; color: #34d399; font-weight: 700;"></span>
+                </div>
+                <pre id="pbQuickListText" style="margin: 0; font-family: 'Inter', monospace; font-size: 0.8rem; color: #e2e8f0; white-space: pre-wrap; line-height: 1.5;"></pre>
+              </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; margin-bottom: 24px;" class="pb-charts-wrap">
+              <div class="chart-card" style="min-height: 330px;">
+                <h3><i class="fas fa-chart-bar" style="color: #38bdf8;"></i> Student-Wise PB-1 vs PB-2 Score Comparison (/80)</h3>
+                <div style="position: relative; height: 290px;">
+                  <canvas id="pbCompStudentsChart"></canvas>
+                </div>
+              </div>
+              <div class="chart-card" style="min-height: 330px;">
+                <h3><i class="fas fa-layer-group" style="color: #c084fc;"></i> Score Bracket Shift (PB-1 vs PB-2)</h3>
+                <div style="position: relative; height: 290px;">
+                  <canvas id="pbCompBracketsChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Full Student-Wise Comparison Table Card -->
+            <div class="chart-card" style="min-height: auto;">
+              <div class="table-toolbar" style="display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap;">
+                <div>
+                  <h3 style="margin: 0 0 4px 0;"><i class="fas fa-table" style="color: #34d399;"></i> Complete Class 12 PB-1 &amp; PB-2 Comparison Sheet</h3>
+                  <p style="color: #94a3b8; font-size: 0.84rem; margin: 0;">Click column headers to sort or filter to inspect &lt;40% students, improvements, and declines.</p>
+                </div>
+                <div class="search-wrapper" style="margin-bottom: 0; min-width: 230px;">
+                  <i class="fas fa-search"></i>
+                  <input type="text" id="pbCompSearchInput" class="search-input" placeholder="Search student name..." oninput="renderPBComparisonTableOnly()">
+                </div>
+              </div>
+
+              <!-- Filter Pills -->
+              <div class="pb-filter-bar" style="margin-bottom: 14px;">
+                <button class="pb-filter-pill active" id="pbFltAll" onclick="setPBCompFilter('all', this)">All Students (24)</button>
+                <button class="pb-filter-pill danger" id="pbFltLowAvg" onclick="setPBCompFilter('lowAvg', this)">Avg &lt; 40%</button>
+                <button class="pb-filter-pill danger" id="pbFltLowPB1" onclick="setPBCompFilter('lowPB1', this)">PB-1 &lt; 40%</button>
+                <button class="pb-filter-pill danger" id="pbFltLowPB2" onclick="setPBCompFilter('lowPB2', this)">PB-2 &lt; 40%</button>
+                <button class="pb-filter-pill danger" id="pbFltLowAny" onclick="setPBCompFilter('lowAny', this)">Any &lt; 40%</button>
+                <button class="pb-filter-pill" id="pbFltImproved" onclick="setPBCompFilter('improved', this)">Improved (PB-2 &gt; PB-1)</button>
+                <button class="pb-filter-pill" id="pbFltDeclined" onclick="setPBCompFilter('declined', this)">Declined (PB-2 &lt; PB-1)</button>
+              </div>
+
+              <div class="table-container">
+                <table class="marks-table" id="pbCompTable">
+                  <thead id="pbCompTableHead"></thead>
+                  <tbody id="pbCompTableBody"></tbody>
+                  <tfoot id="pbCompTableFoot"></tfoot>
+                </table>
+              </div>
+            </div>
+
+          </div><!-- End #pbAnalysisView -->
 
           <!-- ══════════════════════════════════════════════════════════════════════════
                SUB-TAB: CLASS 12 B BOARD EXAMINATION PI (PERFORMANCE INDEX) CALCULATOR
@@ -3191,6 +3645,33 @@ select option:checked {
                     "NISHANT": 59,
                     "SOUVIK SAHA": 66,
                     "SOUVIK": 66
+                  },
+                  "pb2": {
+                    "ABHIMANYU SINGH": 45,
+                    "ANUJ GOSWAMI": 50,
+                    "AYUSH NEGI": 51,
+                    "BHUMI SATI": 47,
+                    "HARDIK PHULARA": 31,
+                    "HARSHIT ARYA": 70,
+                    "HARSHITA NEGI": 44,
+                    "HITESH UPADHYAY": 46,
+                    "KAMAL JOSHI": 45,
+                    "KANIKA BISHT": 42,
+                    "KARAN": 39,
+                    "NITIN BISHT": 47,
+                    "PARTH": 41,
+                    "PRIYANKA": 58,
+                    "RAJ": 46,
+                    "RITIKA": 37,
+                    "SADHNA": 31,
+                    "SAKSHAM NEGI": 38,
+                    "SIYA SUYAL": "ab",
+                    "SPARSH BHATT": 37,
+                    "TANMAY ADHIKARI": 52,
+                    "PALAK": 19,
+                    "NISHANT": 56,
+                    "SOUVIK SAHA": 59,
+                    "SOUVIK": 59
                   }
                   },
                   "11B": {
@@ -3922,6 +4403,33 @@ select option:checked {
       "SOUVIK SAHA": 66,
       "SOUVIK": 66
 },
+    "pb2": {
+      "ABHIMANYU SINGH": 45,
+      "ANUJ GOSWAMI": 50,
+      "AYUSH NEGI": 51,
+      "BHUMI SATI": 47,
+      "HARDIK PHULARA": 31,
+      "HARSHIT ARYA": 70,
+      "HARSHITA NEGI": 44,
+      "HITESH UPADHYAY": 46,
+      "KAMAL JOSHI": 45,
+      "KANIKA BISHT": 42,
+      "KARAN": 39,
+      "NITIN BISHT": 47,
+      "PARTH": 41,
+      "PRIYANKA": 58,
+      "RAJ": 46,
+      "RITIKA": 37,
+      "SADHNA": 31,
+      "SAKSHAM NEGI": 38,
+      "SIYA SUYAL": "ab",
+      "SPARSH BHATT": 37,
+      "TANMAY ADHIKARI": 52,
+      "PALAK": 19,
+      "NISHANT": 56,
+      "SOUVIK SAHA": 59,
+      "SOUVIK": 59
+    },
     "ch10": {
       "ABHIMANYU SINGH": 2,
       "ANUJ GOSWAMI": 10,
@@ -4650,6 +5158,7 @@ function generateInitialData() {
       testDates["12"].mt5 = "2026-09-24";
       testDates["12"].ch10 = "2026-09-11";
       testDates["12"].pb1 = "2026-11-04";
+      testDates["12"].pb2 = "2026-12-07";
       testDates["12"].pt1 = "2026-07-02";
       testDates["12"].pt1 = "2026-07-03";
 
@@ -4689,6 +5198,10 @@ function generateInitialData() {
         loadData();
         if (typeof switchClass === "function" && typeof activeClass !== "undefined") {
           switchClass(activeClass);
+        }
+        const pbView = document.getElementById("pbAnalysisView");
+        if (pbView && pbView.style.display !== "none" && typeof renderPBComparisonAnalysis === "function") {
+          renderPBComparisonAnalysis();
         }
       }
     });
@@ -4840,15 +5353,18 @@ function switchClass(className) {
 
     function updateExamTypeButtonsVisibility() {
       const pbBtn = document.getElementById("examTypeBtnPB");
+      const pbCompareBtn = document.getElementById("examTypeBtnPBAnalysis");
       const hyBtn = document.getElementById("examTypeBtnHY");
       const seeBtn = document.getElementById("examTypeBtnSEE");
       
       if (activeClass === "12") {
         if (pbBtn) pbBtn.style.display = "flex";
+        if (pbCompareBtn) pbCompareBtn.style.display = "flex";
         if (hyBtn) hyBtn.style.display = "none";
         if (seeBtn) seeBtn.style.display = "none";
       } else { // 11B or 7C
         if (pbBtn) pbBtn.style.display = "none";
+        if (pbCompareBtn) pbCompareBtn.style.display = "flex";
         if (hyBtn) hyBtn.style.display = "flex";
         if (seeBtn) seeBtn.style.display = "flex";
       }
@@ -6161,7 +6677,7 @@ function switchClass(className) {
       let studentMaxPossible = 0;
       activeTests.forEach(t => {
         const val = student.marks[t.id];
-        if (val !== undefined && val !== null && val !== "") {
+        if (val !== undefined && val !== null && val !== "" && !(typeof val === 'string' && val.toUpperCase() === 'AB') && !isNaN(Number(val))) {
           studentSum += Number(val);
           studentMaxPossible += t.maxMarks;
         }
@@ -6173,7 +6689,7 @@ function switchClass(className) {
       students.forEach(s => {
         activeTests.forEach(t => {
           const val = s.marks[t.id];
-          if (val !== undefined && val !== null && val !== "") {
+          if (val !== undefined && val !== null && val !== "" && !(typeof val === 'string' && val.toUpperCase() === 'AB') && !isNaN(Number(val))) {
             classSum += Number(val);
             classMaxPossible += t.maxMarks;
           }
@@ -6203,22 +6719,25 @@ function switchClass(className) {
         const score = student.marks[test.id];
         if (score !== undefined && score !== null && score !== "") {
           hasExams = true;
-          const pct = ((score/test.maxMarks)*100).toFixed(0);
+          const isAbs = (typeof score === 'string' && score.toUpperCase() === 'AB') || isNaN(Number(score));
+          const pct = isAbs ? null : ((Number(score)/test.maxMarks)*100).toFixed(0);
           const testName = testFullNames[test.id] || test.label;
           const dateStr = testDates[activeClass]?.[test.id] ? ` (${formatDate(testDates[activeClass][test.id])})` : '';
           
-          let testGrade = "E";
-          if(pct >= 75) testGrade = "A";
-          else if(pct >= 60) testGrade = "B";
-          else if(pct >= 45) testGrade = "C";
-          else if(test.maxMarks === 40 ? Number(score) >= 13 : pct >= 33) testGrade = "D";
+          let testGrade = isAbs ? "AB" : "E";
+          if (!isAbs) {
+            if(pct >= 75) testGrade = "A";
+            else if(pct >= 60) testGrade = "B";
+            else if(pct >= 45) testGrade = "C";
+            else if(test.maxMarks === 40 ? Number(score) >= 13 : pct >= 33) testGrade = "D";
+          }
 
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td class="test-name">${testName}${dateStr}</td>
             <td>${test.maxMarks}</td>
-            <td>${score}</td>
-            <td>${pct}%</td>
+            <td>${isAbs ? "AB" : score}</td>
+            <td>${isAbs ? "—" : pct + "%"}</td>
             <td>${testGrade}</td>
           `;
           printTableBody.appendChild(tr);
@@ -6447,7 +6966,7 @@ function switchClass(className) {
 
       conducted.forEach((test, i) => {
         const rawScore = student.marks ? student.marks[test.id] : undefined;
-        const hasScore = rawScore !== undefined && rawScore !== null && rawScore !== "";
+        const hasScore = rawScore !== undefined && rawScore !== null && rawScore !== "" && !(typeof rawScore === 'string' && rawScore.toUpperCase() === 'AB') && !isNaN(Number(rawScore));
         const dateRaw  = testDates[cls] ? testDates[cls][test.id] : "";
         const dateDisp = formatDate(dateRaw) || "—";
         const label    = testFullNames[test.id] || test.label;
@@ -7417,38 +7936,39 @@ function switchClass(className) {
 
     function switchPerformanceModule(module, updateHash = true) {
       const regView = document.getElementById("regularEvaluationView");
+      const pbView = document.getElementById("pbAnalysisView");
       const piView = document.getElementById("piCalculatorView");
       const btnReg = document.getElementById("btnModuleRegular");
+      const btnPB = document.getElementById("btnModulePBAnalysis");
       const btnPI = document.getElementById("btnModulePI");
+      const examTypeBtnPB = document.getElementById("examTypeBtnPBAnalysis");
       const examTypeBtnPI = document.getElementById("examTypeBtnPI");
 
-      if (module === "pi") {
-        if (regView) regView.style.display = "none";
-        if (piView) piView.style.display = "block";
-        if (btnReg) btnReg.classList.remove("active");
-        if (btnPI) btnPI.classList.add("active");
-        if (examTypeBtnPI) examTypeBtnPI.classList.add("active");
-
-        if (activeClass !== "12") {
-          activeClass = "12";
-          document.querySelectorAll(".class-tab").forEach(tab => {
-            if (tab.textContent.includes("12")) tab.classList.add("active");
-            else tab.classList.remove("active");
-          });
-          updateExamTypeButtonsVisibility();
+      if (module === "pi" || module === "pbAnalysis") {
+        if (activeClass !== "12" && typeof switchClass === "function") {
+          switchClass("12");
         }
+      }
 
+      if (regView) regView.style.display = module === "regular" ? "block" : "none";
+      if (pbView) pbView.style.display = module === "pbAnalysis" ? "block" : "none";
+      if (piView) piView.style.display = module === "pi" ? "block" : "none";
+
+      if (btnReg) btnReg.classList.toggle("active", module === "regular");
+      if (btnPB) btnPB.classList.toggle("active", module === "pbAnalysis");
+      if (btnPI) btnPI.classList.toggle("active", module === "pi");
+      if (examTypeBtnPB) examTypeBtnPB.classList.toggle("active", module === "pbAnalysis");
+      if (examTypeBtnPI) examTypeBtnPI.classList.toggle("active", module === "pi");
+
+      if (module === "pi") {
         renderPICalculator();
         if (updateHash) window.location.hash = "pi";
+      } else if (module === "pbAnalysis") {
+        renderPBComparisonAnalysis();
+        if (updateHash) window.location.hash = "pb-analysis";
       } else {
-        if (regView) regView.style.display = "block";
-        if (piView) piView.style.display = "none";
-        if (btnReg) btnReg.classList.add("active");
-        if (btnPI) btnPI.classList.remove("active");
-        if (examTypeBtnPI) examTypeBtnPI.classList.remove("active");
-
-        if (window.location.hash === "#pi") {
-          history.replaceState(null, null, ' ');
+        if ((window.location.hash === "#pi" || window.location.hash === "#pb-analysis") && window.history && window.history.replaceState) {
+          history.replaceState(null, null, " ");
         }
       }
     }
@@ -8139,6 +8659,717 @@ function switchClass(className) {
       }, 200);
     }
 
+
+    /* ==========================================================================
+       CLASS 12 B - PRE-BOARD 1 (PB-1) vs PRE-BOARD 2 (PB-2) ANALYSIS ENGINE
+       ========================================================================== */
+    let pbCompFilterMode = "all";
+    let pbCompSortCol = "rollNo";
+    let pbCompSortAsc = true;
+    let pbCompStudentsChartInst = null;
+    let pbCompBracketsChartInst = null;
+
+    function parsePBScoreVal(val) {
+      if (val === undefined || val === null || val === "") {
+        return { num: null, isAbsent: false, raw: "" };
+      }
+      if (typeof val === "string" && val.trim().toUpperCase() === "AB") {
+        return { num: null, isAbsent: true, raw: "AB" };
+      }
+      const n = Number(val);
+      if (isNaN(n)) return { num: null, isAbsent: false, raw: String(val) };
+      return { num: n, isAbsent: false, raw: n };
+    }
+
+    function computePB1PB2Analysis() {
+      const students = [...(studentData["12"] || [])].sort((a, b) => (a.rollNo || 0) - (b.rollNo || 0));
+      const tests12 = classTests["12"] || [];
+      const pb1Meta = tests12.find(t => t.id === "pb1") || { id: "pb1", label: "PB1", maxMarks: 80 };
+      const pb2Meta = tests12.find(t => t.id === "pb2") || { id: "pb2", label: "PB2", maxMarks: 80 };
+      const mm1 = pb1Meta.maxMarks || 80;
+      const mm2 = pb2Meta.maxMarks || 80;
+
+      const records = students.map(s => {
+        const marks = s.marks || {};
+        const p1 = parsePBScoreVal(marks.pb1);
+        const p2 = parsePBScoreVal(marks.pb2);
+
+        const pb1Pct = p1.num !== null ? (p1.num * 100) / mm1 : null;
+        const pb2Pct = p2.num !== null ? (p2.num * 100) / mm2 : null;
+
+        let sum = 0;
+        let maxPos = 0;
+        if (p1.num !== null) { sum += p1.num; maxPos += mm1; }
+        if (p2.num !== null) { sum += p2.num; maxPos += mm2; }
+
+        const avgPct = maxPos > 0 ? (sum * 100) / maxPos : null;
+        const avgScaled80 = avgPct !== null ? (avgPct / 100) * 80 : null;
+        const deltaMarks = (p1.num !== null && p2.num !== null) ? (p2.num - p1.num) : null;
+        const deltaPct = (pb1Pct !== null && pb2Pct !== null) ? (pb2Pct - pb1Pct) : null;
+
+        const below40Avg = avgPct !== null && avgPct < 40;
+        const below40PB1 = pb1Pct !== null && pb1Pct < 40;
+        const below40PB2 = pb2Pct !== null && pb2Pct < 40;
+
+        return {
+          rollNo: s.rollNo,
+          name: s.name,
+          parentMobile: s.parentMobile || s.mobile || "",
+          mm1, mm2,
+          pb1: p1.num, pb1Absent: p1.isAbsent, pb1Raw: p1.raw, pb1Pct,
+          pb2: p2.num, pb2Absent: p2.isAbsent, pb2Raw: p2.raw, pb2Pct,
+          sum, maxPos, avgPct, avgScaled80,
+          deltaMarks, deltaPct,
+          below40Avg, below40PB1, below40PB2,
+          below40Any: below40Avg || below40PB1 || below40PB2
+        };
+      });
+
+      const valid1 = records.filter(r => r.pb1 !== null);
+      const valid2 = records.filter(r => r.pb2 !== null);
+      const validAvg = records.filter(r => r.avgPct !== null);
+      const bothPresent = records.filter(r => r.pb1 !== null && r.pb2 !== null);
+
+      const pb1Mean = valid1.length ? valid1.reduce((a, r) => a + r.pb1, 0) / valid1.length : 0;
+      const pb2Mean = valid2.length ? valid2.reduce((a, r) => a + r.pb2, 0) / valid2.length : 0;
+      const pb1MeanPct = valid1.length ? (pb1Mean / mm1) * 100 : 0;
+      const pb2MeanPct = valid2.length ? (pb2Mean / mm2) * 100 : 0;
+      const combinedAvgPct = validAvg.length ? validAvg.reduce((a, r) => a + r.avgPct, 0) / validAvg.length : 0;
+
+      const pb1Pass = valid1.filter(r => r.pb1Pct >= 33).length;
+      const pb2Pass = valid2.filter(r => r.pb2Pct >= 33).length;
+
+      const improved = bothPresent.filter(r => r.deltaMarks > 0);
+      const declined = bothPresent.filter(r => r.deltaMarks < 0);
+      const unchanged = bothPresent.filter(r => r.deltaMarks === 0);
+
+      const topGainer = improved.length ? [...improved].sort((a, b) => b.deltaMarks - a.deltaMarks)[0] : null;
+      const topScorerAvg = validAvg.length ? [...validAvg].sort((a, b) => b.avgPct - a.avgPct)[0] : null;
+
+      const lowAvg = records.filter(r => r.below40Avg).sort((a, b) => a.avgPct - b.avgPct || a.name.localeCompare(b.name));
+      const lowPB1 = records.filter(r => r.below40PB1).sort((a, b) => a.pb1Pct - b.pb1Pct || a.name.localeCompare(b.name));
+      const lowPB2 = records.filter(r => r.below40PB2).sort((a, b) => a.pb2Pct - b.pb2Pct || a.name.localeCompare(b.name));
+      const lowAny = records.filter(r => r.below40Any);
+      const absentPB1 = records.filter(r => r.pb1Absent);
+      const absentPB2 = records.filter(r => r.pb2Absent);
+
+      function getBrackets(recs, pctKey) {
+        const b = [0, 0, 0, 0, 0]; // <33%, 33-39.9%, 40-59.9%, 60-74.9%, >=75%
+        recs.forEach(r => {
+          const p = r[pctKey];
+          if (p === null) return;
+          if (p < 33) b[0]++;
+          else if (p < 40) b[1]++;
+          else if (p < 60) b[2]++;
+          else if (p < 75) b[3]++;
+          else b[4]++;
+        });
+        return b;
+      }
+
+      return {
+        records, mm1, mm2,
+        pb1Date: (testDates["12"] && testDates["12"].pb1) || "2026-11-04",
+        pb2Date: (testDates["12"] && testDates["12"].pb2) || "2026-12-07",
+        summary: {
+          enrolled: records.length,
+          pb1Appeared: valid1.length, pb2Appeared: valid2.length,
+          pb1Absent: absentPB1.length, pb2Absent: absentPB2.length,
+          pb1Mean, pb1MeanPct, pb1Pass, pb1PassPct: valid1.length ? (pb1Pass / valid1.length) * 100 : 0,
+          pb2Mean, pb2MeanPct, pb2Pass, pb2PassPct: valid2.length ? (pb2Pass / valid2.length) * 100 : 0,
+          combinedAvgPct,
+          improvedCount: improved.length, declinedCount: declined.length, unchangedCount: unchanged.length,
+          topGainer, topScorerAvg,
+          pb1High: valid1.length ? Math.max(...valid1.map(r => r.pb1)) : null,
+          pb1Low: valid1.length ? Math.min(...valid1.map(r => r.pb1)) : null,
+          pb2High: valid2.length ? Math.max(...valid2.map(r => r.pb2)) : null,
+          pb2Low: valid2.length ? Math.min(...valid2.map(r => r.pb2)) : null
+        },
+        lowAvg, lowPB1, lowPB2, lowAny,
+        absentPB1, absentPB2,
+        bracketsPB1: getBrackets(records, "pb1Pct"),
+        bracketsPB2: getBrackets(records, "pb2Pct")
+      };
+    }
+
+    function fmtPBCellVal(num, mm, isAbsent) {
+      if (isAbsent) return '<span class="pb-status-pill pb-pill-ab">AB</span>';
+      if (num === null) return '<span style="color:#64748b;">—</span>';
+      const pct = (num / mm) * 100;
+      const cls = pct < 33 ? '#fca5a5' : pct < 40 ? '#fde68a' : pct >= 75 ? '#6ee7b7' : '#ffffff';
+      return `<strong style="color:${cls};">${num}</strong><span style="color:#64748b;font-size:0.75em;">/${mm}</span>`;
+    }
+
+    function renderPBLowListTable(tbodyId, list, mode) {
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:18px; color:#34d399; font-weight:700;"><i class="fas fa-check-circle"></i> No students scored below 40%</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map((r, i) => {
+        const safeRoll = r.rollNo;
+        const actions = `
+          <div style="display:flex; gap:4px; justify-content:center;">
+            <button onclick="openStudentAnalysisModal(${safeRoll})" title="Analyse Student" style="background:rgba(16,185,129,0.2); border:1px solid rgba(16,185,129,0.5); color:#6ee7b7; border-radius:4px; padding:3px 7px; font-size:0.72rem; cursor:pointer;"><i class="fas fa-chart-line"></i></button>
+            <button onclick="quickShareWhatsApp(${safeRoll}, '${mode === 'pb1' ? 'pb1' : mode === 'pb2' ? 'pb2' : 'ALL_COMBINED'}')" title="Share via WhatsApp" style="background:rgba(37,211,102,0.2); border:1px solid rgba(37,211,102,0.5); color:#86efac; border-radius:4px; padding:3px 7px; font-size:0.72rem; cursor:pointer;"><i class="fab fa-whatsapp"></i></button>
+          </div>`;
+
+        if (mode === "avg") {
+          return `
+            <tr>
+              <td style="font-weight:700; color:#94a3b8;">${i + 1}</td>
+              <td style="font-weight:700; color:#fff;">${r.name} <span style="color:#64748b;font-size:0.72rem;">(#${r.rollNo})</span></td>
+              <td style="text-align:center;">${fmtPBCellVal(r.pb1, r.mm1, r.pb1Absent)}</td>
+              <td style="text-align:center;">${fmtPBCellVal(r.pb2, r.mm2, r.pb2Absent)}</td>
+              <td style="text-align:center;"><span class="pb-status-pill pb-pill-danger">${r.avgPct.toFixed(1)}%</span></td>
+              <td style="text-align:center;">${actions}</td>
+            </tr>`;
+        } else if (mode === "pb1") {
+          const outcome = r.pb2Absent
+            ? '<span class="pb-status-pill pb-pill-ab">AB in PB-2</span>'
+            : (r.pb2 !== null
+              ? `${r.pb2}/${r.mm2} (${r.pb2Pct.toFixed(1)}%) ${r.deltaMarks > 0 ? '<span style="color:#34d399;font-weight:800;">+' + r.deltaMarks + '▲</span>' : r.deltaMarks < 0 ? '<span style="color:#f87171;font-weight:800;">' + r.deltaMarks + '▼</span>' : '<span style="color:#94a3b8;">0</span>'}`
+              : '—');
+          return `
+            <tr>
+              <td style="font-weight:700; color:#94a3b8;">${i + 1}</td>
+              <td style="font-weight:700; color:#fff;">${r.name} <span style="color:#64748b;font-size:0.72rem;">(#${r.rollNo})</span></td>
+              <td style="text-align:center;">${fmtPBCellVal(r.pb1, r.mm1, r.pb1Absent)}</td>
+              <td style="text-align:center;"><span class="pb-status-pill ${r.pb1Pct < 33 ? 'pb-pill-danger' : 'pb-pill-warn'}">${r.pb1Pct.toFixed(1)}%</span></td>
+              <td style="text-align:center; font-size:0.76rem;">${outcome}</td>
+              <td style="text-align:center;">${actions}</td>
+            </tr>`;
+        } else {
+          const prevTxt = r.pb1Absent
+            ? '<span class="pb-status-pill pb-pill-ab">AB in PB-1</span>'
+            : (r.pb1 !== null
+              ? `${r.pb1}/${r.mm1} (${r.pb1Pct.toFixed(1)}%) ${r.deltaMarks > 0 ? '<span style="color:#34d399;font-weight:800;">+' + r.deltaMarks + '▲</span>' : r.deltaMarks < 0 ? '<span style="color:#f87171;font-weight:800;">' + r.deltaMarks + '▼</span>' : '<span style="color:#94a3b8;">0</span>'}`
+              : '—');
+          return `
+            <tr>
+              <td style="font-weight:700; color:#94a3b8;">${i + 1}</td>
+              <td style="font-weight:700; color:#fff;">${r.name} <span style="color:#64748b;font-size:0.72rem;">(#${r.rollNo})</span></td>
+              <td style="text-align:center;">${fmtPBCellVal(r.pb2, r.mm2, r.pb2Absent)}</td>
+              <td style="text-align:center;"><span class="pb-status-pill ${r.pb2Pct < 33 ? 'pb-pill-danger' : 'pb-pill-warn'}">${r.pb2Pct.toFixed(1)}%</span></td>
+              <td style="text-align:center; font-size:0.76rem;">${prevTxt}</td>
+              <td style="text-align:center;">${actions}</td>
+            </tr>`;
+        }
+      }).join("");
+    }
+
+    function buildPBFormattedTextList(analysis) {
+      const disp = (val, ab) => ab ? "AB" : (val ?? "—");
+      const lines = [];
+      lines.push("CLASS 12 B MATHEMATICS — STUDENTS SCORING < 40% (< 32/80)");
+      lines.push(`1) Avg < 40% (${analysis.lowAvg.length}): ` + (analysis.lowAvg.length
+        ? analysis.lowAvg.map((r, i) => `${i + 1}. ${r.name} [${r.avgPct.toFixed(1)}% | PB1:${disp(r.pb1, r.pb1Absent)}, PB2:${disp(r.pb2, r.pb2Absent)}]`).join("; ")
+        : "None"));
+      lines.push(`2) PB-1 < 40% (${analysis.lowPB1.length}): ` + (analysis.lowPB1.length
+        ? analysis.lowPB1.map((r, i) => `${i + 1}. ${r.name} [${r.pb1}/${r.mm1} = ${r.pb1Pct.toFixed(1)}%]`).join("; ")
+        : "None"));
+      lines.push(`3) PB-2 < 40% (${analysis.lowPB2.length}): ` + (analysis.lowPB2.length
+        ? analysis.lowPB2.map((r, i) => `${i + 1}. ${r.name} [${r.pb2}/${r.mm2} = ${r.pb2Pct.toFixed(1)}%]`).join("; ")
+        : "None"));
+      if (analysis.absentPB2.length > 0) {
+        lines.push(`* Absent (AB) in PB-2 (${analysis.absentPB2.length}): ` + analysis.absentPB2.map(r => `${r.name} (PB-1: ${disp(r.pb1, r.pb1Absent)}/${r.mm1})`).join(", "));
+      }
+      return lines.join("\n");
+    }
+
+    function renderPBComparisonAnalysis() {
+      const analysis = computePB1PB2Analysis();
+      const s = analysis.summary;
+
+      const datesChip = document.getElementById("pbHeaderDatesChip");
+      if (datesChip) {
+        datesChip.innerHTML = `<i class="fas fa-calendar-alt"></i> PB-1: ${formatDate(analysis.pb1Date)} &nbsp;|&nbsp; PB-2: ${formatDate(analysis.pb2Date)} (MM: 80 Each)`;
+      }
+
+      // 1. KPI Strip
+      const kpiEl = document.getElementById("pbCompKpiGrid");
+      if (kpiEl) {
+        const diffMean = s.pb2MeanPct - s.pb1MeanPct;
+        const diffColor = diffMean >= 0 ? "#34d399" : "#f87171";
+        kpiEl.innerHTML = `
+          <div class="pb-kpi-card" style="border-color: rgba(139, 92, 246, 0.4);">
+            <div class="pb-kpi-label"><span>Pre-Board 1 (PB-1)</span><i class="fas fa-file-alt" style="color:#a78bfa;"></i></div>
+            <div class="pb-kpi-val">${s.pb1Mean.toFixed(1)} <span style="font-size:0.95rem;color:#94a3b8;">/ ${analysis.mm1}</span> <span style="font-size:1rem;color:#c4b5fd;">(${s.pb1MeanPct.toFixed(1)}%)</span></div>
+            <div class="pb-kpi-sub">Appeared: <strong>${s.pb1Appeared}/${s.enrolled}</strong> &bull; Pass (&ge;33%): <strong>${s.pb1Pass} (${s.pb1PassPct.toFixed(1)}%)</strong><br>Below 40%: <strong style="color:#fde68a;">${analysis.lowPB1.length} Students</strong></div>
+          </div>
+          <div class="pb-kpi-card" style="border-color: rgba(56, 189, 248, 0.45);">
+            <div class="pb-kpi-label"><span>Pre-Board 2 (PB-2)</span><i class="fas fa-file-signature" style="color:#38bdf8;"></i></div>
+            <div class="pb-kpi-val">${s.pb2Mean.toFixed(1)} <span style="font-size:0.95rem;color:#94a3b8;">/ ${analysis.mm2}</span> <span style="font-size:1rem;color:#7dd3fc;">(${s.pb2MeanPct.toFixed(1)}%)</span></div>
+            <div class="pb-kpi-sub">Appeared: <strong>${s.pb2Appeared}/${s.enrolled}</strong> (${s.pb2Absent} AB) &bull; Pass: <strong>${s.pb2Pass} (${s.pb2PassPct.toFixed(1)}%)</strong><br>Shift vs PB-1: <strong style="color:${diffColor};">${diffMean >= 0 ? '+' : ''}${diffMean.toFixed(1)}%</strong></div>
+          </div>
+          <div class="pb-kpi-card" style="border-color: rgba(16, 185, 129, 0.4);">
+            <div class="pb-kpi-label"><span>Combined PB Avg &amp; Top</span><i class="fas fa-award" style="color:#34d399;"></i></div>
+            <div class="pb-kpi-val" style="color:#6ee7b7;">${s.combinedAvgPct.toFixed(1)}%</div>
+            <div class="pb-kpi-sub">Topper: <strong>${s.topScorerAvg ? s.topScorerAvg.name + ' (' + s.topScorerAvg.avgPct.toFixed(1) + '%)' : 'N/A'}</strong><br>Top Gain: <strong style="color:#34d399;">${s.topGainer ? s.topGainer.name + ' (+' + s.topGainer.deltaMarks + ')' : 'N/A'}</strong></div>
+          </div>
+          <div class="pb-kpi-card" style="border-color: rgba(245, 158, 11, 0.4);">
+            <div class="pb-kpi-label"><span>PB-1 &rarr; PB-2 Progression</span><i class="fas fa-exchange-alt" style="color:#fbbf24;"></i></div>
+            <div class="pb-kpi-val"><span style="color:#34d399;">${s.improvedCount}&#9650;</span> <span style="font-size:1rem;color:#64748b;">/</span> <span style="color:#f87171;">${s.declinedCount}&#9660;</span></div>
+            <div class="pb-kpi-sub"><strong>${s.improvedCount}</strong> Improved &bull; <strong>${s.declinedCount}</strong> Declined &bull; <strong>${s.unchangedCount}</strong> Same<br>Absent in PB-2: <strong>${s.pb2Absent}</strong></div>
+          </div>
+          <div class="pb-kpi-card" style="border-color: rgba(239, 68, 68, 0.45);">
+            <div class="pb-kpi-label"><span>&lt; 40% Target Counts</span><i class="fas fa-exclamation-circle" style="color:#f87171;"></i></div>
+            <div class="pb-kpi-val" style="color:#fca5a5;">${analysis.lowAvg.length} / ${analysis.lowPB1.length} / ${analysis.lowPB2.length}</div>
+            <div class="pb-kpi-sub">Avg &lt;40%: <strong>${analysis.lowAvg.length}</strong> &bull; PB-1 &lt;40%: <strong>${analysis.lowPB1.length}</strong> &bull; PB-2 &lt;40%: <strong>${analysis.lowPB2.length}</strong><br>Unique students flagged: <strong>${analysis.lowAny.length}</strong></div>
+          </div>
+        `;
+      }
+
+      // 2. Render the 3 <40% Watchlist Tables
+      const cAvg = document.getElementById("pbLowAvgCount");
+      const cPB1 = document.getElementById("pbLowPB1Count");
+      const cPB2 = document.getElementById("pbLowPB2Count");
+      if (cAvg) cAvg.textContent = `${analysis.lowAvg.length} Student${analysis.lowAvg.length === 1 ? '' : 's'}`;
+      if (cPB1) cPB1.textContent = `${analysis.lowPB1.length} Student${analysis.lowPB1.length === 1 ? '' : 's'}`;
+      if (cPB2) cPB2.textContent = `${analysis.lowPB2.length} Student${analysis.lowPB2.length === 1 ? '' : 's'}`;
+
+      renderPBLowListTable("pbLowAvgBody", analysis.lowAvg, "avg");
+      renderPBLowListTable("pbLowPB1Body", analysis.lowPB1, "pb1");
+      renderPBLowListTable("pbLowPB2Body", analysis.lowPB2, "pb2");
+
+      const abNotice = document.getElementById("pb2AbsentNotice");
+      if (abNotice) {
+        if (analysis.absentPB2.length > 0) {
+          abNotice.innerHTML = `<i class="fas fa-user-clock" style="color:#fbbf24;"></i> <strong>Absent (AB) in PB-2 (${analysis.absentPB2.length}):</strong> ` +
+            analysis.absentPB2.map(r => `${r.name} (PB-1: ${r.pb1 ?? 'AB'}/${r.mm1})`).join(", ");
+          abNotice.style.display = "block";
+        } else {
+          abNotice.style.display = "none";
+        }
+      }
+
+      const quickBox = document.getElementById("pbQuickListText");
+      if (quickBox) {
+        quickBox.textContent = buildPBFormattedTextList(analysis);
+      }
+
+      // 3. Render Full Comparison Table & Charts
+      renderPBComparisonTableOnly(analysis);
+      renderPBComparisonCharts(analysis);
+    }
+
+    function setPBCompFilter(mode, btn) {
+      pbCompFilterMode = mode;
+      document.querySelectorAll(".pb-filter-pill").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderPBComparisonTableOnly();
+    }
+
+    function sortPBCompTable(col) {
+      if (pbCompSortCol === col) pbCompSortAsc = !pbCompSortAsc;
+      else { pbCompSortCol = col; pbCompSortAsc = true; }
+      renderPBComparisonTableOnly();
+    }
+
+    function renderPBComparisonTableOnly(precomputed) {
+      const analysis = precomputed || computePB1PB2Analysis();
+      const thead = document.getElementById("pbCompTableHead");
+      const tbody = document.getElementById("pbCompTableBody");
+      const tfoot = document.getElementById("pbCompTableFoot");
+      if (!thead || !tbody) return;
+
+      const sortIcon = col => pbCompSortCol === col
+        ? (pbCompSortAsc ? ' <i class="fas fa-sort-up"></i>' : ' <i class="fas fa-sort-down"></i>')
+        : ' <i class="fas fa-sort"></i>';
+
+      thead.innerHTML = `
+        <tr>
+          <th class="sortable sticky-col sticky-col-1" onclick="sortPBCompTable('rollNo')">S.No${sortIcon('rollNo')}</th>
+          <th class="sortable sticky-col sticky-col-2" onclick="sortPBCompTable('name')">Student Name${sortIcon('name')}</th>
+          <th style="min-width:115px;">Parent Mobile</th>
+          <th class="sortable" style="text-align:center;" onclick="sortPBCompTable('pb1')">PB-1 (/${analysis.mm1})${sortIcon('pb1')}</th>
+          <th style="text-align:center;">PB-1 %</th>
+          <th class="sortable" style="text-align:center;" onclick="sortPBCompTable('pb2')">PB-2 (/${analysis.mm2})${sortIcon('pb2')}</th>
+          <th style="text-align:center;">PB-2 %</th>
+          <th class="sortable" style="text-align:center;" onclick="sortPBCompTable('deltaMarks')">Change${sortIcon('deltaMarks')}</th>
+          <th class="sortable" style="text-align:center;" onclick="sortPBCompTable('avgPct')">Avg %${sortIcon('avgPct')}</th>
+          <th style="min-width:165px;">&lt;40% Flag &amp; Remarks</th>
+          <th class="sticky-action-col" style="text-align:center; min-width:170px;">Actions</th>
+        </tr>`;
+
+      const query = (document.getElementById("pbCompSearchInput")?.value || "").trim().toLowerCase();
+      let rows = analysis.records.filter(r => {
+        if (query && !r.name.toLowerCase().includes(query)) return false;
+        if (pbCompFilterMode === "lowAvg") return r.below40Avg;
+        if (pbCompFilterMode === "lowPB1") return r.below40PB1;
+        if (pbCompFilterMode === "lowPB2") return r.below40PB2;
+        if (pbCompFilterMode === "lowAny") return r.below40Any;
+        if (pbCompFilterMode === "improved") return r.deltaMarks !== null && r.deltaMarks > 0;
+        if (pbCompFilterMode === "declined") return r.deltaMarks !== null && r.deltaMarks < 0;
+        return true;
+      });
+
+      rows.sort((a, b) => {
+        const va = a[pbCompSortCol];
+        const vb = b[pbCompSortCol];
+        if (va === null && vb === null) return 0;
+        if (va === null) return 1;
+        if (vb === null) return -1;
+        if (typeof va === "string") return pbCompSortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        return pbCompSortAsc ? va - vb : vb - va;
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; padding:24px; color:#94a3b8;">No matching student records for the selected filter.</td></tr>';
+      } else {
+        tbody.innerHTML = rows.map(r => {
+          const pb1PctDisp = r.pb1Absent ? '<span class="pb-status-pill pb-pill-ab">AB</span>' : (r.pb1Pct !== null ? `<span style="font-weight:700; color:${r.pb1Pct < 40 ? '#fca5a5' : r.pb1Pct >= 75 ? '#6ee7b7' : '#cbd5e1'};">${r.pb1Pct.toFixed(1)}%</span>` : '—');
+          const pb2PctDisp = r.pb2Absent ? '<span class="pb-status-pill pb-pill-ab">AB</span>' : (r.pb2Pct !== null ? `<span style="font-weight:700; color:${r.pb2Pct < 40 ? '#fca5a5' : r.pb2Pct >= 75 ? '#6ee7b7' : '#cbd5e1'};">${r.pb2Pct.toFixed(1)}%</span>` : '—');
+
+          let deltaDisp = '<span style="color:#64748b;">—</span>';
+          if (r.deltaMarks !== null) {
+            if (r.deltaMarks > 0) deltaDisp = `<span style="color:#34d399; font-weight:800;">+${r.deltaMarks} &#9650;</span>`;
+            else if (r.deltaMarks < 0) deltaDisp = `<span style="color:#f87171; font-weight:800;">${r.deltaMarks} &#9660;</span>`;
+            else deltaDisp = '<span style="color:#94a3b8; font-weight:700;">0</span>';
+          }
+
+          const avgDisp = r.avgPct !== null
+            ? `<span class="score-badge ${r.avgPct >= 75 ? 'excellent' : r.avgPct < 33 ? 'critical' : r.avgPct < 40 ? 'average' : ''}" style="${r.avgPct < 40 ? 'background:rgba(239,68,68,0.2);color:#fca5a5;' : ''}">${r.avgPct.toFixed(1)}%</span>`
+            : '—';
+
+          const flags = [];
+          if (r.below40Avg) flags.push('<span class="pb-status-pill pb-pill-danger">Avg &lt;40%</span>');
+          if (r.below40PB1) flags.push('<span class="pb-status-pill pb-pill-warn">PB1 &lt;40%</span>');
+          if (r.below40PB2) flags.push('<span class="pb-status-pill pb-pill-danger">PB2 &lt;40%</span>');
+          if (r.pb2Absent) flags.push('<span class="pb-status-pill pb-pill-ab">PB2 AB</span>');
+          if (flags.length === 0) flags.push('<span class="pb-status-pill pb-pill-ok">&#10003; &ge;40% All</span>');
+
+          return `
+            <tr style="${r.below40Avg ? 'background: rgba(239,68,68,0.08);' : ''}">
+              <td class="sticky-col sticky-col-1">${r.rollNo}</td>
+              <td class="sticky-col sticky-col-2" style="font-family: var(--font-head); font-weight: 700; color: #fff;">${r.name}</td>
+              <td style="font-family: monospace; color: #cbd5e1; font-size: 0.84rem;">${r.parentMobile || '—'}</td>
+              <td style="text-align:center;">${fmtPBCellVal(r.pb1, r.mm1, r.pb1Absent)}</td>
+              <td style="text-align:center;">${pb1PctDisp}</td>
+              <td style="text-align:center;">${fmtPBCellVal(r.pb2, r.mm2, r.pb2Absent)}</td>
+              <td style="text-align:center;">${pb2PctDisp}</td>
+              <td style="text-align:center;">${deltaDisp}</td>
+              <td style="text-align:center;">${avgDisp}</td>
+              <td><div style="display:flex; flex-wrap:wrap; gap:4px;">${flags.join('')}</div></td>
+              <td class="sticky-action-col">
+                <div style="display:flex; gap:6px; justify-content:center;">
+                  <button class="btn-action-analyse" onclick="openStudentAnalysisModal(${r.rollNo})" style="padding:5px 10px !important; font-size:0.78rem !important;"><i class="fas fa-chart-line"></i> Analyse</button>
+                  <button class="btn-action-share" onclick="quickShareWhatsApp(${r.rollNo})" style="padding:5px 10px !important; font-size:0.78rem !important;"><i class="fab fa-whatsapp"></i> Share</button>
+                </div>
+              </td>
+            </tr>`;
+        }).join("");
+      }
+
+      if (tfoot) {
+        const s = analysis.summary;
+        const meanDiff = s.pb2Mean - s.pb1Mean;
+        tfoot.innerHTML = `
+          <tr style="background: rgba(139, 92, 246, 0.14); font-weight: 800;">
+            <td colspan="3" style="color:#c4b5fd; padding:10px 14px;">Class Summary (Appeared: PB-1=${s.pb1Appeared}, PB-2=${s.pb2Appeared})</td>
+            <td style="text-align:center; color:#ddd6fe;">Avg: ${s.pb1Mean.toFixed(1)}</td>
+            <td style="text-align:center; color:#ddd6fe;">${s.pb1MeanPct.toFixed(1)}%</td>
+            <td style="text-align:center; color:#bae6fd;">Avg: ${s.pb2Mean.toFixed(1)}</td>
+            <td style="text-align:center; color:#bae6fd;">${s.pb2MeanPct.toFixed(1)}%</td>
+            <td style="text-align:center; color:${meanDiff >= 0 ? '#34d399' : '#f87171'};">${meanDiff >= 0 ? '+' : ''}${meanDiff.toFixed(1)}</td>
+            <td style="text-align:center; color:#6ee7b7;">${s.combinedAvgPct.toFixed(1)}%</td>
+            <td colspan="2" style="color:#fecaca;">&lt;40% Counts &mdash; Avg: ${analysis.lowAvg.length} | PB-1: ${analysis.lowPB1.length} | PB-2: ${analysis.lowPB2.length}</td>
+          </tr>`;
+      }
+    }
+
+    function renderPBComparisonCharts(precomputed) {
+      if (!window.Chart) return;
+      const analysis = precomputed || computePB1PB2Analysis();
+
+      const c1 = document.getElementById("pbCompStudentsChart");
+      if (c1) {
+        if (pbCompStudentsChartInst) { pbCompStudentsChartInst.destroy(); pbCompStudentsChartInst = null; }
+        const labels = analysis.records.map(r => r.name.split(" ")[0] + (r.name.split(" ")[1] ? " " + r.name.split(" ")[1][0] + "." : ""));
+        pbCompStudentsChartInst = new Chart(c1.getContext("2d"), {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "PB-1 (/80)",
+                data: analysis.records.map(r => r.pb1),
+                backgroundColor: "rgba(139, 92, 246, 0.78)",
+                borderColor: "#a78bfa",
+                borderWidth: 1,
+                borderRadius: 4
+              },
+              {
+                label: "PB-2 (/80)",
+                data: analysis.records.map(r => r.pb2),
+                backgroundColor: "rgba(56, 189, 248, 0.82)",
+                borderColor: "#38bdf8",
+                borderWidth: 1,
+                borderRadius: 4
+              },
+              {
+                label: "40% Cutoff (32/80)",
+                type: "line",
+                data: Array(analysis.records.length).fill(32),
+                borderColor: "#ef4444",
+                borderWidth: 2,
+                borderDash: [6, 4],
+                pointRadius: 0,
+                fill: false
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { ticks: { color: "#cbd5e1", font: { size: 10 }, maxRotation: 50 }, grid: { color: "rgba(255,255,255,0.04)" } },
+              y: { beginAtZero: true, max: 80, ticks: { color: "#cbd5e1" }, grid: { color: "rgba(255,255,255,0.06)" } }
+            },
+            plugins: {
+              legend: { labels: { color: "#e2e8f0", font: { weight: "bold" } } }
+            }
+          }
+        });
+      }
+
+      const c2 = document.getElementById("pbCompBracketsChart");
+      if (c2) {
+        if (pbCompBracketsChartInst) { pbCompBracketsChartInst.destroy(); pbCompBracketsChartInst = null; }
+        pbCompBracketsChartInst = new Chart(c2.getContext("2d"), {
+          type: "bar",
+          data: {
+            labels: ["< 33% (Fail)", "33% - 39.9% (<40%)", "40% - 59.9% (Avg)", "60% - 74.9% (Good)", ">= 75% (Dist.)"],
+            datasets: [
+              {
+                label: "PB-1 Students",
+                data: analysis.bracketsPB1,
+                backgroundColor: "rgba(139, 92, 246, 0.8)",
+                borderRadius: 5
+              },
+              {
+                label: "PB-2 Students",
+                data: analysis.bracketsPB2,
+                backgroundColor: "rgba(16, 185, 129, 0.82)",
+                borderRadius: 5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { ticks: { color: "#cbd5e1", font: { size: 10 } }, grid: { color: "rgba(255,255,255,0.04)" } },
+              y: { beginAtZero: true, ticks: { stepSize: 2, color: "#cbd5e1" }, grid: { color: "rgba(255,255,255,0.06)" } }
+            },
+            plugins: {
+              legend: { labels: { color: "#e2e8f0", font: { weight: "bold" } } }
+            }
+          }
+        });
+      }
+    }
+
+    function copyPBLowList() {
+      const analysis = computePB1PB2Analysis();
+      const text = buildPBFormattedTextList(analysis);
+      const msgEl = document.getElementById("pbCopyStatusMsg");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (msgEl) {
+            msgEl.textContent = "Copied <40% lists to clipboard!";
+            setTimeout(() => { msgEl.textContent = ""; }, 2500);
+          }
+        });
+      } else {
+        alert(text);
+      }
+    }
+
+    function exportPBComparisonCSV() {
+      const analysis = computePB1PB2Analysis();
+      const lines = [];
+      lines.push("PM SHRI KENDRIYA VIDYALAYA RANIKHET");
+      lines.push("CLASS 12 MATHEMATICS — PRE-BOARD 1 (PB-1) vs PRE-BOARD 2 (PB-2) ANALYSIS");
+      lines.push(`PB-1 Date: ${analysis.pb1Date}, PB-2 Date: ${analysis.pb2Date}, Max Marks: 80 each`);
+      lines.push("");
+      lines.push("LIST 1: STUDENTS SCORING LESS THAN 40% IN COMBINED AVERAGE (PB-1 & PB-2)");
+      lines.push("S.No,Roll No,Student Name,PB-1 (/80),PB-2 (/80),Average %");
+      analysis.lowAvg.forEach((r, i) => lines.push(`${i+1},${r.rollNo},"${r.name}",${r.pb1 ?? 'AB'},${r.pb2 ?? 'AB'},${r.avgPct.toFixed(1)}%`));
+      lines.push("");
+      lines.push("LIST 2: STUDENTS SCORING LESS THAN 40% IN PB-1");
+      lines.push("S.No,Roll No,Student Name,PB-1 (/80),PB-1 %,PB-2 (/80)");
+      analysis.lowPB1.forEach((r, i) => lines.push(`${i+1},${r.rollNo},"${r.name}",${r.pb1},${r.pb1Pct.toFixed(1)}%,${r.pb2 ?? 'AB'}`));
+      lines.push("");
+      lines.push("LIST 3: STUDENTS SCORING LESS THAN 40% IN PB-2");
+      lines.push("S.No,Roll No,Student Name,PB-2 (/80),PB-2 %,PB-1 (/80)");
+      analysis.lowPB2.forEach((r, i) => lines.push(`${i+1},${r.rollNo},"${r.name}",${r.pb2},${r.pb2Pct.toFixed(1)}%,${r.pb1 ?? 'AB'}`));
+      lines.push("");
+      lines.push("COMPLETE CLASS 12 PB-1 vs PB-2 COMPARISON");
+      lines.push("Roll No,Student Name,Parent Mobile,PB-1 (/80),PB-1 %,PB-2 (/80),PB-2 %,Change,Avg %,Avg <40%,PB-1 <40%,PB-2 <40%");
+      analysis.records.forEach(r => {
+        lines.push(`${r.rollNo},"${r.name}","${r.parentMobile}",${r.pb1Absent ? 'AB' : (r.pb1 ?? '')},${r.pb1Pct !== null ? r.pb1Pct.toFixed(1)+'%' : (r.pb1Absent ? 'AB' : '')},${r.pb2Absent ? 'AB' : (r.pb2 ?? '')},${r.pb2Pct !== null ? r.pb2Pct.toFixed(1)+'%' : (r.pb2Absent ? 'AB' : '')},${r.deltaMarks !== null ? r.deltaMarks : ''},${r.avgPct !== null ? r.avgPct.toFixed(1)+'%' : ''},${r.below40Avg ? 'YES' : 'NO'},${r.below40PB1 ? 'YES' : 'NO'},${r.below40PB2 ? 'YES' : 'NO'}`);
+      });
+
+      const blob = new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Class12_PB1_PB2_Analysis_Below40_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function printPBComparisonReport(lowOnly = false) {
+      const analysis = computePB1PB2Analysis();
+      const s = analysis.summary;
+      const todayStr = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+
+      let iframe = document.getElementById("printPBReportIframe");
+      if (!iframe) {
+        iframe = document.createElement("iframe");
+        iframe.id = "printPBReportIframe";
+        iframe.style.position = "fixed";
+        iframe.style.right = "0";
+        iframe.style.bottom = "0";
+        iframe.style.width = "0";
+        iframe.style.height = "0";
+        iframe.style.border = "none";
+        document.body.appendChild(iframe);
+      }
+
+      const buildLowBox = (title, list, mode) => {
+        const body = list.length === 0
+          ? '<tr><td colspan="4" style="text-align:center; padding:6px;">None (&lt;40%: 0)</td></tr>'
+          : list.map((r, i) => {
+              const scoreTxt = mode === "avg"
+                ? `PB1: ${r.pb1 ?? 'AB'} | PB2: ${r.pb2 ?? 'AB'}`
+                : mode === "pb1"
+                  ? `${r.pb1}/${r.mm1} (PB2: ${r.pb2 ?? 'AB'})`
+                  : `${r.pb2}/${r.mm2} (PB1: ${r.pb1 ?? 'AB'})`;
+              const pctTxt = mode === "avg" ? r.avgPct.toFixed(1) + "%" : mode === "pb1" ? r.pb1Pct.toFixed(1) + "%" : r.pb2Pct.toFixed(1) + "%";
+              return `<tr><td style="text-align:center;">${i + 1}</td><td><strong>${r.name}</strong></td><td style="text-align:center;">${scoreTxt}</td><td style="text-align:center; font-weight:800; color:#991b1b; background:#fee2e2;">${pctTxt}!</td></tr>`;
+            }).join("");
+        return `
+          <div style="border:1.5px solid #0f172a; border-radius:4px; overflow:hidden; margin-bottom:8px;">
+            <div style="background:#1e1b4b; color:#fff; padding:4px 8px; font-weight:800; font-size:8pt; display:flex; justify-content:space-between;">
+              <span>${title}</span><span>Count: ${list.length}</span>
+            </div>
+            <table class="ptable">
+              <thead><tr><th style="width:24px;">#</th><th>Student Name</th><th>Score Details</th><th style="width:55px;">%</th></tr></thead>
+              <tbody>${body}</tbody>
+            </table>
+          </div>`;
+      };
+
+      const fullTableHtml = lowOnly ? "" : `
+        <div style="font-size:8.5pt; font-weight:800; color:#1e1b4b; margin:8px 0 4px; text-transform:uppercase;">Complete Class 12 PB-1 vs PB-2 Comparison Sheet (24 Students)</div>
+        <table class="ptable">
+          <thead>
+            <tr>
+              <th style="width:26px;">S.No</th>
+              <th>Student Name</th>
+              <th>PB-1 (/80)</th>
+              <th>PB-1 %</th>
+              <th>PB-2 (/80)</th>
+              <th>PB-2 %</th>
+              <th>Change</th>
+              <th>Avg %</th>
+              <th>&lt;40% Flags</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${analysis.records.map(r => {
+              const c1 = r.pb1Absent ? '<td style="text-align:center;background:#fecaca;color:#991b1b;font-weight:800;">AB</td><td>AB</td>'
+                : `<td style="text-align:center;font-weight:700;${r.below40PB1 ? 'background:#fee2e2;color:#991b1b;' : ''}">${r.pb1}${r.below40PB1 ? '!' : ''}</td><td style="text-align:center;${r.below40PB1 ? 'font-weight:800;color:#991b1b;' : ''}">${r.pb1Pct.toFixed(1)}%</td>`;
+              const c2 = r.pb2Absent ? '<td style="text-align:center;background:#fecaca;color:#991b1b;font-weight:800;">AB</td><td>AB</td>'
+                : `<td style="text-align:center;font-weight:700;${r.below40PB2 ? 'background:#fee2e2;color:#991b1b;' : ''}">${r.pb2}${r.below40PB2 ? '!' : ''}</td><td style="text-align:center;${r.below40PB2 ? 'font-weight:800;color:#991b1b;' : ''}">${r.pb2Pct.toFixed(1)}%</td>`;
+              const chg = r.deltaMarks === null ? '-' : (r.deltaMarks > 0 ? `+${r.deltaMarks}` : `${r.deltaMarks}`);
+              const flagArr = [];
+              if (r.below40Avg) flagArr.push("Avg<40%");
+              if (r.below40PB1) flagArr.push("PB1<40%");
+              if (r.below40PB2) flagArr.push("PB2<40%");
+              if (r.pb2Absent) flagArr.push("PB2:AB");
+              return `<tr><td style="text-align:center;">${r.rollNo}</td><td style="font-weight:700;">${r.name}</td>${c1}${c2}<td style="text-align:center;font-weight:700;">${chg}</td><td style="text-align:center;font-weight:800;${r.below40Avg ? 'background:#fee2e2;color:#991b1b;' : ''}">${r.avgPct !== null ? r.avgPct.toFixed(1)+'%' : '-'}</td><td style="font-size:7pt;">${flagArr.join(", ") || "OK"}</td></tr>`;
+            }).join("")}
+          </tbody>
+        </table>`;
+
+      const doc = iframe.contentWindow.document;
+      doc.open();
+      doc.write(`<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Class 12 PB-1 &amp; PB-2 Analysis Report</title>
+  <style>
+    @page { size: A4 portrait; margin: 0.3in; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; font-size: 7.8pt; line-height: 1.25; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .hdr { background: #1e1b4b; color: #fff; padding: 8px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .hdr h1 { font-size: 11.5pt; margin: 0; }
+    .hdr p { font-size: 7.5pt; color: #c7d2fe; margin: 2px 0 0; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+    .sc { border: 1px solid #94a3b8; border-radius: 3px; padding: 4px 6px; background: #f8fafc; font-size: 7.2pt; }
+    .sc strong { font-size: 8.8pt; display: block; color: #1e1b4b; }
+    .low-grid { display: grid; grid-template-columns: ${lowOnly ? '1fr' : '1fr 1fr 1fr'}; gap: 6px; margin-bottom: 6px; }
+    .ptable { width: 100%; border-collapse: collapse; font-size: 7.2pt; }
+    .ptable th, .ptable td { border: 1px solid #94a3b8; padding: 2.5px 4px; }
+    .ptable th { background: #e2e8f0; color: #0f172a; font-weight: 800; }
+    .sig-row { display: flex; justify-content: space-between; margin-top: 18px; font-size: 7.5pt; font-weight: 700; }
+    .sig-box { border-top: 1px solid #0f172a; width: 160px; text-align: center; padding-top: 3px; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div>
+      <h1>PM SHRI KENDRIYA VIDYALAYA RANIKHET</h1>
+      <p>CLASS 12 MATHEMATICS — PRE-BOARD 1 &amp; PRE-BOARD 2 ANALYSIS &amp; &lt;40% REMEDIAL REPORT</p>
+    </div>
+    <div style="text-align:right; font-size:7.3pt;">
+      PB-1: ${formatDate(analysis.pb1Date)} | PB-2: ${formatDate(analysis.pb2Date)}<br>Generated: ${todayStr}
+    </div>
+  </div>
+  <div class="stats">
+    <div class="sc">PB-1 Mean (${s.pb1Appeared}/${s.enrolled})<strong>${s.pb1Mean.toFixed(1)}/80 (${s.pb1MeanPct.toFixed(1)}%)</strong></div>
+    <div class="sc">PB-2 Mean (${s.pb2Appeared}/${s.enrolled})<strong>${s.pb2Mean.toFixed(1)}/80 (${s.pb2MeanPct.toFixed(1)}%)</strong></div>
+    <div class="sc">Trend (PB-1 &rarr; PB-2)<strong>${s.improvedCount} Imp / ${s.declinedCount} Dec / ${s.unchangedCount} Same</strong></div>
+    <div class="sc">&lt;40% Watchlist<strong>Avg:${analysis.lowAvg.length} | PB1:${analysis.lowPB1.length} | PB2:${analysis.lowPB2.length}</strong></div>
+  </div>
+  <div class="low-grid">
+    ${buildLowBox("1. Scoring < 40% in Avg (PB-1 & PB-2)", analysis.lowAvg, "avg")}
+    ${buildLowBox("2. Scoring < 40% in PB-1", analysis.lowPB1, "pb1")}
+    ${buildLowBox("3. Scoring < 40% in PB-2", analysis.lowPB2, "pb2")}
+  </div>
+  ${analysis.absentPB2.length ? `<div style="font-size:7.2pt; background:#f1f5f9; border:1px solid #94a3b8; padding:3px 6px; margin-bottom:6px;"><strong>Note — Absent (AB) in PB-2:</strong> ${analysis.absentPB2.map(r => `${r.name} (PB-1: ${r.pb1 ?? 'AB'}/${r.mm1})`).join(", ")}</div>` : ""}
+  ${fullTableHtml}
+  <div class="sig-row">
+    <div class="sig-box">K B Joshi (PGT Mathematics)</div>
+    <div class="sig-box">Examination In-Charge</div>
+    <div class="sig-box">Principal, PM SHRI KV Ranikhet</div>
+  </div>
+</body>
+</html>`);
+      doc.close();
+      setTimeout(() => {
+        iframe.contentWindow.focus();
+        iframe.contentWindow.print();
+      }, 150);
+    }
+
+    window.computePB1PB2Analysis = computePB1PB2Analysis;
+    window.renderPBComparisonAnalysis = renderPBComparisonAnalysis;
+    window.renderPBComparisonTableOnly = renderPBComparisonTableOnly;
+    window.setPBCompFilter = setPBCompFilter;
+    window.sortPBCompTable = sortPBCompTable;
+    window.copyPBLowList = copyPBLowList;
+    window.exportPBComparisonCSV = exportPBComparisonCSV;
+    window.printPBComparisonReport = printPBComparisonReport;
+
     // Expose functions to window
     window.switchPerformanceModule = switchPerformanceModule;
     window.loadSamplePIGrades = loadSamplePIGrades;
@@ -8159,6 +9390,10 @@ function switchClass(className) {
       if (window.location.hash === "#pi") {
         setTimeout(() => {
           switchPerformanceModule("pi");
+        }, 150);
+      } else if (window.location.hash === "#pb-analysis") {
+        setTimeout(() => {
+          switchPerformanceModule("pbAnalysis");
         }, 150);
       }
     });

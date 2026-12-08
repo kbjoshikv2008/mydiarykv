@@ -1601,6 +1601,7 @@ select option:checked {
           testDates["12"].mt5 = "2026-09-24";
           testDates["12"].pt1 = "2026-07-03";
   testDates["12"].pb1 = "2026-11-04";
+  testDates["12"].pb2 = "2026-12-07";
           testDates["11B"].ch6 = "2026-08-07";
           testDates["11B"].pt1 = "2026-07-02";
   testDates["11B"].hy = "2026-10-31";
@@ -1818,7 +1819,7 @@ select option:checked {
         tests.forEach(test => {
           const score = student.marks ? student.marks[test.id] : undefined;
           const hasDate = testDates[activeClass] && testDates[activeClass][test.id];
-          const hasScore = score !== undefined && score !== null && score !== "";
+          const hasScore = score !== undefined && score !== null && score !== "" && !(typeof score === 'string' && score.toUpperCase() === 'AB') && !isNaN(Number(score));
           
           let isConducted = hasDate || hasScore;
           if (!isConducted) {
